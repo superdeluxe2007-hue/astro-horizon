@@ -44,6 +44,12 @@ const navConfig: navItem[] = [
 				text: "お弁当・オードブル",
 				link: "/takeout",
 			},
+			{
+				// ウェディングは MAIA wedding（SALLY）が受ける。外のサイトなので別タブで開く（2026-12-08）
+				text: "ウェディング",
+				link: "https://www.maia-wedding.jp/",
+				newTab: true,
+			},
 		],
 	},
 	{

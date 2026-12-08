@@ -1,5 +1,6 @@
 ---
 // components
+import Button from "@components/Button/Button.astro";
 import Contact from "@components/Contact/Contact.astro";
 import PortfolioGrid from "@components/Portfolio/PortfolioGrid.astro";
 import TestimonialQuote from "@components/Testimonials/TestimonialQuote.astro";
@@ -44,6 +45,23 @@ const portfolios = await getCollection("portfolios", ({ data }) => {
 		<p class="description mx-auto mt-4 max-w-2xl text-center text-pretty">
 			会場だけをお使いになりたい会や、80名様までの立食の会には、姉妹店の<a href="https://kokon-fukuyama.com/" target="_blank" rel="noopener" class="text-primary-600 underline underline-offset-4">レンタルスペース KOKON（福山市明治町）</a>もご利用いただけます。
 		</p>
+		{/* ウェディングの入口。結婚式・フォトウェディングは MAIA wedding（SALLY）がご案内する（2026-12-08） */}
+		<section id="wedding" class="border-primary-200 mx-auto mt-16 max-w-2xl scroll-mt-24 border-2 px-6 py-10 text-center md:px-10">
+			<h2 class="h3 text-primary-500 uppercase">Wedding</h2>
+			<p class="description mt-4 text-pretty">
+				Enleeでのご結婚式やフォトウェディングは、MAIA weddingがご案内しています。
+			</p>
+			<Button
+				href="https://www.maia-wedding.jp/"
+				target="_blank"
+				rel="noopener"
+				variant="outline"
+				arrow="right"
+				class="mt-6 normal-case"
+			>
+				MAIA weddingのサイトへ
+			</Button>
+		</section>
 	</div>
 
 	<TestimonialQuote />
