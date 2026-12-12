@@ -153,18 +153,16 @@ import { Icon } from "astro-icon/components";
 	<section id="recruit-contact" class="site-container scroll-mt-10 py-20 md:py-32">
 		<div class="mx-auto max-w-3xl text-center">
 			<h2 class="h2 text-pretty">{RECRUIT_CONTACT.heading}</h2>
-			<p class="mt-6 text-pretty lg:text-lg">{RECRUIT_CONTACT.body}</p>
+			<p class="mt-6 lg:text-lg">{RECRUIT_CONTACT.body.map((t) => <span class="inline-block">{t}</span>)}</p>
 
 			<div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-				<Button
-					href={RECRUIT_CONTACT.lineUrl}
-					target="_blank"
-					rel="noopener noreferrer"
-					arrow="right"
-					class="px-8"
-				>
-					公式LINEで相談する
-				</Button>
+				{
+					RECRUIT_CONTACT.indeedUrl && (
+						<Button href={RECRUIT_CONTACT.indeedUrl} target="_blank" rel="noopener noreferrer" arrow="right" class="px-8">
+							Indeed から応募する
+						</Button>
+					)
+				}
 				<Button href={RECRUIT_CONTACT.jobsUrl} variant="outline" arrow="right" class="px-8">
 					募集要項を見る
 				</Button>

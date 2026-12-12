@@ -65,21 +65,17 @@ const schemas = JOBS.map(jobPostingSchema);
 		}
 
 		<div id="apply" class="mt-16 scroll-mt-10 text-center">
-			<h2 class="h3">応募・ご相談</h2>
-			<p class="description mt-4 text-pretty">
-				公式LINEから「求人について」とお送りください。シフトの入り方や、いま人手が足りている時間帯など、正直にお伝えします。
+			<h2 class="h3">応募・ご質問</h2>
+			<p class="description mt-4">
+				<span class="inline-block">応募やご質問は、</span><span class="inline-block">Indeedからお送りください。</span>
 			</p>
 			<div class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-				<Button href={RECRUIT_CONTACT.lineUrl} target="_blank" rel="noopener noreferrer" arrow="right" class="px-8">
-					公式LINEで相談する
-				</Button>
 				{
 					RECRUIT_CONTACT.indeedUrl && (
 						<Button
 							href={RECRUIT_CONTACT.indeedUrl}
 							target="_blank"
 							rel="noopener noreferrer"
-							variant="outline"
 							arrow="right"
 							class="px-8"
 						>

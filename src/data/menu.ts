@@ -29,6 +29,8 @@ export interface MenuSection {
 	lead?: string;
 	items: MenuItem[];
 	footnote?: string;
+	/** 詰めた並べ方（説明なしの短い行・PCは2列）。ドリンク・アルコールに使う */
+	compact?: boolean;
 }
 
 export const MENU: MenuSection[] = [
@@ -137,39 +139,37 @@ export const MENU: MenuSection[] = [
 			{ name: "キッズジュース（アップル・オレンジ）", price: 330 },
 		],
 	},
+	// 🍹 ドリンク・アルコールは代表的な品だけ載せる（2026-12-13 本人「少し絞って。ただただ長いページになるのは嫌」）。
+	//    全品はレジ（USEN）と店内のメニュー。季節で入れ替えるときは、この2つの items だけを直す。
+	//    外した品: オレンジアイスティー¥680・林檎のシードル¥650・ジンジャーエール¥550・コーラ¥550・
+	//             ジントニック・カシスオレンジ（各¥700）。値段は 2026-12-02 の照合のまま
 	{
 		id: "drink",
 		title: "ドリンク",
 		titleEn: "Drink",
+		compact: true,
 		items: [
 			{ name: "コーヒー", price: 520 },
 			{ name: "紅茶", price: 520 },
 			{ name: "カフェラテ", price: 600 },
 			{ name: "ホットチョコレート", price: 680 },
-			{ name: "オレンジアイスティー", price: 680 },
 			{ name: "レモネード", price: 680 },
 			{ name: "クリームソーダ", price: 680 },
-			{ name: "ベリースムージー", price: 700 },
-			{ name: "マンゴースムージー", price: 700 },
-			{ name: "林檎のシードル", price: 650 },
-			{ name: "アップルジュース", price: 550 },
-			{ name: "オレンジジュース", price: 550 },
-			{ name: "ジンジャーエール", price: 550 },
-			{ name: "コーラ", price: 550 },
+			{ name: "スムージー（ベリー・マンゴー）", price: 700 },
+			{ name: "ジュース（アップル・オレンジ）", price: 550 },
 		],
+		footnote: "このほかのドリンクは、店内のメニューでご覧ください。",
 	},
 	{
 		id: "alcohol",
 		title: "アルコール",
 		titleEn: "Alcohol",
+		compact: true,
 		items: [
 			{ name: "ビール（HEARTLAND）", price: 720 },
-			{ name: "ハイボール", price: 700 },
-			{ name: "レモンサワー", price: 700 },
-			{ name: "ジントニック", price: 700 },
-			{ name: "カシスオレンジ", price: 700 },
-			{ name: "サングリア", price: 800 },
 			{ name: "グラスワイン（赤・白）", price: 770 },
+			{ name: "サングリア", price: 800 },
+			{ name: "ハイボール・サワー", price: 700 },
 		],
 		footnote: "ボトルワインもご用意しています。",
 	},

@@ -68,6 +68,16 @@ const others = [
 					<h2 class="h3 mt-1">{s.title}</h2>
 					{s.hours && <p class="text-base-900/60 mt-2 text-sm">{s.hours}</p>}
 					{s.lead && <p class="description mt-4 text-sm">{s.lead}</p>}
+					{s.compact ? (
+						<ul class="mt-6 grid gap-x-10 sm:grid-cols-2">
+							{s.items.map((i) => (
+								<li class="border-base-200 flex items-baseline justify-between gap-4 border-b py-3">
+									<span>{i.name}</span>
+									<span class="shrink-0 whitespace-nowrap">{yen(i.price)}</span>
+								</li>
+							))}
+						</ul>
+					) : (
 					<ul class="mt-6">
 						{s.items.map((i) => (
 							<li class="border-base-200 border-t py-4 last:border-b">
@@ -84,6 +94,7 @@ const others = [
 							</li>
 						))}
 					</ul>
+					)}
 					{s.footnote && <p class="text-base-900/70 mt-4 text-sm">{s.footnote}</p>}
 				</section>
 			))

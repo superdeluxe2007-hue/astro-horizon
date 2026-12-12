@@ -62,7 +62,7 @@ const months = CALENDAR.map((m) => {
 		...m,
 		key: `${m.year}-${pad(m.month)}`,
 		weeks: Array.from({ length: cells.length / 7 }, (_, i) => cells.slice(i * 7, i * 7 + 7)),
-		list: compact ? m.days.slice(0, 3) : m.days,
+		list: (compact ? m.days.slice(0, 3) : m.days).filter((d) => d.inList !== false),
 	};
 });
 
@@ -246,10 +246,12 @@ const todayData = {
 		const now = new Date();
 		const key = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
 
-		// 今月のブロックだけ残す
+		// 今月と来月のブロックだけ残す（2026-12-13 来月も出す。年末に正月休みが見えないため）
+		const nx = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+		const nextKey = `${nx.getFullYear()}-${String(nx.getMonth() + 1).padStart(2, "0")}`;
 		let shown = 0;
 		document.querySelectorAll<HTMLElement>(".cal-month").forEach((el) => {
-			const hit = el.dataset.calMonth === key;
+			const hit = el.dataset.calMonth === key || el.dataset.calMonth === nextKey;
 			el.classList.toggle("hidden", !hit);
 			if (hit) shown++;
 		});
