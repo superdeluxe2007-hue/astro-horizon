@@ -1,0 +1,53 @@
+---
+/**
+ * 12月の会（おばんざい渚の手巻き寿司パーティー・12/19）のお知らせ枠。トップページに置く。
+ * 2026-12-13 本人「もうホームページに12月の回と1月の回、載せてもいい」「Aで公開して」
+ *   A＝12/19 の 18:00〜21:00 はパーティーのみの営業。
+ * 会の 21:00 を過ぎたら消える（ブラウザ側で判定・最初は隠しておく）。
+ * ご予約の受付は 12/12 で終了・当日のみ ¥4,000（2026-12-12 本人）。予約ページは無いのでリンクにしない。
+ * 値の正本は LLM Wiki の businesses/enlee/event-2026-12-temaki と公式LINE の応答「12月の会」。
+ */
+import { Image } from "astro:assets";
+import obanzai from "@assets/images/events-2026-12/obanzai-66.jpg";
+
+interface Props {
+	class?: string;
+}
+const { class: className } = Astro.props as Props;
+const until = "2026-12-19T21:00:00+09:00";
+---
+
+<aside data-dec-notice class:list={["site-container hidden", className]}>
+	<div class="border-primary-200 mx-auto flex max-w-3xl items-center gap-5 border-2 p-4 md:gap-8 md:p-6">
+		<div class="aspect-square w-24 shrink-0 overflow-hidden md:w-32">
+			<Image src={obanzai} alt="おばんざいの大皿が並ぶテーブル" width={160} densities={[1.5, 2]} class="h-full w-full object-cover" />
+		</div>
+		<div>
+			<p class="text-primary-500 text-sm tracking-widest uppercase [font-variant-numeric:lining-nums]">December 2026</p>
+			<p class="font-heading-1 mt-1 text-lg md:text-xl [font-variant-numeric:lining-nums]">
+				<span class="inline-block">おばんざい渚の</span>
+				<span class="inline-block">手巻き寿司パーティー</span>
+			</p>
+			<ul class="text-base-900/70 mt-1 text-sm leading-relaxed [font-variant-numeric:lining-nums]">
+				<li><span class="inline-block whitespace-nowrap">12月19日（土）</span><span class="ml-1 inline-block whitespace-nowrap">18:00〜21:00</span></li>
+				<li>会場 Enlee</li>
+				<li class="whitespace-nowrap">当日 ¥4,000（税込）</li>
+				<li><span class="inline-block">ご予約なしで、</span><span class="inline-block">お好きな時間にどうぞ。</span></li>
+			</ul>
+		</div>
+	</div>
+</aside>
+
+<script is:inline define:vars={{ until }}>
+	(function () {
+		function apply() {
+			var open = Date.now() <= new Date(until).getTime();
+			document.querySelectorAll("[data-dec-notice]").forEach(function (el) {
+				if (open) el.classList.remove("hidden");
+				else el.remove();
+			});
+		}
+		apply();
+		document.addEventListener("astro:page-load", apply);
+	})();
+</script>

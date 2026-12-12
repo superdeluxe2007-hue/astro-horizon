@@ -18,8 +18,8 @@ export const JANUARY = {
 	venueName: "KOKON",
 	venueAddress: "福山市明治町2-5",
 	mapUrl: "https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B1%B1%E5%B8%82%E6%98%8E%E6%B2%BB%E7%94%BA2-5",
-	// トップのお知らせ枠を出し始める日（クリスマスの枠が消えた翌日・公式LINE の1月用メニューと同じ日）
-	noticeFrom: "2026-12-18T00:00:00+09:00",
+	// トップのお知らせ枠を出し始める日（2026-12-13 本人「もう載せてもいい」で 12/18 から前倒し）
+	noticeFrom: "2026-12-13T00:00:00+09:00",
 	// 最後の会の翌日に「受付終了」の表示へ切り替える
 	until: "2027-01-30T23:59:59+09:00",
 	heroImage: flowerImage,
