@@ -11,6 +11,9 @@ import wineImage from "@assets/images/events-2027-01/wine-bottles-282.jpg";
 export const JANUARY = {
 	year: 2027,
 	lineUrl: "https://lin.ee/ngJUcCC",
+	// 主催「大人を休む日」の Instagram（会の様子・次の会のお知らせ）
+	instagramUrl: "https://www.instagram.com/otona.off.hiroshima/",
+	instagramHandle: "@otona.off.hiroshima",
 	venue: "KOKON（福山市明治町2-5）",
 	venueName: "KOKON",
 	venueAddress: "福山市明治町2-5",

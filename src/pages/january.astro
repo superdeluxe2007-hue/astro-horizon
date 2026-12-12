@@ -10,6 +10,7 @@ import { JANUARY, JANUARY_EVENTS } from "@/data/events-2027-01";
 import { breadcrumbSchema } from "@/lib/structured-data";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
 
 const schemas = [breadcrumbSchema([{ label: "ホーム", to: "/" }, { label: "1月の会", to: "/january/" }])];
 const description = `福山の「大人を休む日」1月の会。花の会（1月15日・16日）、キンパの会（1月22日・23日）、ワインの会（1月30日）。会場は${JANUARY.venue}。ご予約はEnleeの公式LINEから。`;
@@ -40,6 +41,15 @@ const steps = [
 			<p class="text-base-900/60 mt-4 text-xs leading-relaxed">
 				<span class="inline-block">主催は「大人を休む日」。</span><span class="inline-block">EnleeとKOKONが協力しています。</span>
 			</p>
+			<a
+				href={JANUARY.instagramUrl}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="text-primary-700 hover:text-primary-500 mt-3 inline-flex items-center gap-1.5 text-sm underline underline-offset-4 transition"
+			>
+				<Icon name="socials/basil-instagram-solid" class="size-5 shrink-0" aria-hidden="true" />
+				<span>大人を休む日のInstagram</span>
+			</a>
 		</div>
 
 		<!-- 3つの会への目次（スマホで長いページを下まで探さなくてよいように） -->
@@ -167,6 +177,17 @@ const steps = [
 					<p class="text-base-900/60 text-center text-sm leading-relaxed">
 						<span class="inline-block">「1月の会」と送ると、</span><span class="inline-block">3つの会の案内が届きます。</span>
 					</p>
+					<div class="border-primary-200 mt-8 w-full max-w-md border-t pt-8 text-center">
+						<p class="description text-[0.95rem] leading-relaxed">
+							<span class="inline-block">会の様子や次の会のお知らせは、</span><span class="inline-block">Instagramで。</span>
+						</p>
+						<Button href={JANUARY.instagramUrl} target="_blank" rel="noopener noreferrer" variant="outline" class="mt-4 w-full px-8 sm:w-auto">
+							<span class="inline-flex items-center justify-center gap-2 normal-case">
+								<Icon name="socials/basil-instagram-solid" class="size-5 shrink-0" aria-hidden="true" />
+								<span>大人を休む日のInstagram</span>
+							</span>
+						</Button>
+					</div>
 				</div>
 			</div>
 		</div>
