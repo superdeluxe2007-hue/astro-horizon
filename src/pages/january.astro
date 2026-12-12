@@ -2,7 +2,8 @@
 /**
  * 1月の会（2027年1月・大人を休む日）。季節限定のページ。
  * 値はすべて src/data/events-2027-01.ts から読む（ここに値を書かない）。
- * 2026-12-13 下書き（Instagram のプロフィール・Google マップの投稿・公式LINE の配信の行き先）。
+ * スマホで読む人がほとんどなので、文は「句ごとの塊」（inline-block）で並べ、
+ * 句の途中で改行されないようにしている（Safari は word-break: auto-phrase が効かないため）。
  */
 import Button from "@components/Button/Button.astro";
 import { JANUARY, JANUARY_EVENTS } from "@/data/events-2027-01";
@@ -12,65 +13,163 @@ import { Image } from "astro:assets";
 
 const schemas = [breadcrumbSchema([{ label: "ホーム", to: "/" }, { label: "1月の会", to: "/january/" }])];
 const description = `福山の「大人を休む日」1月の会。花の会（1月15日・16日）、キンパの会（1月22日・23日）、ワインの会（1月30日）。会場は${JANUARY.venue}。ご予約はEnleeの公式LINEから。`;
+
+const steps = [
+	{ t: "友だち追加", d: ["下のボタンから", "Enleeの公式LINEを", "友だち追加します。"] },
+	{ t: "会の名前を送る", d: ["「花の会」「キンパ」「ワイン」の", "どれかを送ってください。"] },
+	{ t: "お名前などを返信", d: ["ご予約の書き方が", "すぐに届きます。", "お名前やご希望の日を", "お送りください。"] },
+	{ t: "確定のご連絡", d: ["内容を確かめて、", "お店からご返信します。"] },
+];
 ---
 
 <BaseLayout title="1月の会" description={description} heroImage={JANUARY.heroImage} schemas={schemas}>
-	<section class="site-container pt-24 md:pt-36">
+	<!-- はじめに -->
+	<section class="site-container pt-20 md:pt-36">
 		<div class="mx-auto max-w-2xl text-center">
-			<p class="h3 text-primary-500 uppercase">January {JANUARY.year}</p>
-			<h1 class="h2 mt-4">大人を休む日・1月の会</h1>
-			<p class="description mt-6 lg:text-lg">
-				花を束ねる昼、キンパを巻く夜、ワインを温める夜。1月は、姉妹店のKOKONで3つの会をひらきます。主催は「大人を休む日」、EnleeとKOKONが協力しています。
+			<p class="text-primary-500 text-sm tracking-[0.3em] uppercase [font-variant-numeric:lining-nums]">
+				January {JANUARY.year}
 			</p>
-			<p class="text-base-900/70 mt-4 text-sm">会場はどれも {JANUARY.venue}</p>
+			<h1 class="font-heading-1 mt-4 text-[1.75rem] leading-snug tracking-wide md:text-[2.5rem] [font-variant-numeric:lining-nums]">
+				<span class="block">大人を休む日</span>
+				<span class="block">1月の会</span>
+			</h1>
+			<p class="description mx-auto mt-6 max-w-md text-[0.95rem] leading-loose md:text-lg">
+				<span class="inline-block">花を束ねる昼、</span><span class="inline-block">キンパを巻く夜、</span><span class="inline-block">ワインを温める夜。</span><br />
+				<span class="inline-block">1月は、姉妹店のKOKONで</span><span class="inline-block">3つの会をひらきます。</span>
+			</p>
+			<p class="text-base-900/60 mt-4 text-xs leading-relaxed">
+				<span class="inline-block">主催は「大人を休む日」。</span><span class="inline-block">EnleeとKOKONが協力しています。</span>
+			</p>
 		</div>
+
+		<!-- 3つの会への目次（スマホで長いページを下まで探さなくてよいように） -->
+		<nav aria-label="1月の会の一覧" class="mx-auto mt-10 grid max-w-3xl grid-cols-1 gap-3 sm:grid-cols-3">
+			{
+				JANUARY_EVENTS.map((ev) => (
+					<a
+						href={`#${ev.id}`}
+						class="border-primary-200 hover:bg-primary-100/40 flex items-center justify-between gap-3 border px-5 py-4 transition sm:flex-col sm:items-start sm:justify-start"
+					>
+						<span class="font-heading-1 text-lg">
+							<span aria-hidden="true" class="mr-2">{ev.emoji}</span>
+							{ev.name}
+						</span>
+						<span class="text-base-900/70 text-sm whitespace-nowrap">{ev.short}</span>
+					</a>
+				))
+			}
+		</nav>
 
 		<div data-jan-closed class="hidden">
 			<p class="border-primary-200 mx-auto mt-10 max-w-2xl border-2 px-6 py-6 text-center">
-				1月の会は、すべて終了いたしました。ご参加いただいたみなさま、ありがとうございました。
+				<span class="inline-block">1月の会は、すべて終了いたしました。</span>
+				<span class="inline-block">ご参加いただいたみなさま、</span><span class="inline-block">ありがとうございました。</span>
 			</p>
 		</div>
 	</section>
 
-	<section class="site-container py-16 md:py-24">
-		<div class="mx-auto flex max-w-4xl flex-col gap-16 md:gap-24">
+	<!-- 3つの会 -->
+	<section class="site-container py-14 md:py-24">
+		<div class="mx-auto flex max-w-4xl flex-col gap-20 md:gap-28">
 			{
 				JANUARY_EVENTS.map((ev, i) => (
-					<article id={ev.id} class={`grid items-center gap-8 md:grid-cols-2 md:gap-12 ${i % 2 ? "md:[&>*:first-child]:order-2" : ""}`}>
-						<div class="relative aspect-[4/5] overflow-hidden">
-							<Image src={ev.image} alt={ev.alt} width={560} densities={[1.5, 2]} class="h-full w-full object-cover" />
-							{ev.imageNote && <span class="absolute top-2 right-3 text-xs text-white/85">{ev.imageNote}</span>}
+					<article id={ev.id} class="scroll-mt-24 md:scroll-mt-36 grid items-start gap-7 md:grid-cols-2 md:items-center md:gap-12">
+						<div class={`relative aspect-[4/3] overflow-hidden md:aspect-[4/5] ${i % 2 ? "md:order-2" : ""}`}>
+							<Image src={ev.image} alt={ev.alt} width={640} densities={[1.5, 2]} class="h-full w-full object-cover" />
+							{ev.imageNote && (
+								<span class="absolute right-2 bottom-2 bg-black/35 px-2 py-0.5 text-[0.7rem] text-white">{ev.imageNote}</span>
+							)}
 						</div>
+
 						<div>
-							<p class="text-primary-500 text-sm tracking-[0.25em] uppercase">
+							<p class="text-primary-500 text-xs tracking-[0.25em] uppercase [font-variant-numeric:lining-nums]">
 								{ev.en}
-								{ev.vol && <span class="ml-2 tracking-normal normal-case italic">{ev.vol}</span>}
+								{ev.vol && <span class="ml-2 text-sm tracking-normal normal-case italic">{ev.vol}</span>}
 							</p>
-							<h2 class="h3 mt-3">{ev.name}</h2>
-							<p class="font-heading-1 mt-3 text-lg">{ev.catch}</p>
-							<p class="description mt-4 text-sm leading-relaxed">{ev.description}</p>
-							<dl class="mt-6 flex flex-col gap-2 text-sm">
-								<div class="flex gap-4"><dt class="text-base-900/60 w-16 shrink-0">日時</dt><dd>{ev.dates.map((d) => <span class="block">{d}</span>)}</dd></div>
-								<div class="flex gap-4"><dt class="text-base-900/60 w-16 shrink-0">参加費</dt><dd>{ev.price}</dd></div>
-								<div class="flex gap-4"><dt class="text-base-900/60 w-16 shrink-0">人数</dt><dd>{ev.capacity}</dd></div>
-								{ev.who && <div class="flex gap-4"><dt class="text-base-900/60 w-16 shrink-0">対象</dt><dd>{ev.who}</dd></div>}
+							<h2 class="font-heading-1 mt-2 text-2xl tracking-wide md:text-3xl">{ev.name}</h2>
+							<p class="font-heading-1 text-primary-700 mt-3 text-lg leading-relaxed">
+								{ev.catch.map((c) => <span class="inline-block">{c}</span>)}
+							</p>
+							<p class="description mt-4 text-[0.95rem] leading-loose">
+								{ev.description.map((d) => <span class="inline-block">{d}</span>)}
+							</p>
+
+							<dl class="bg-primary-100/30 mt-6 flex flex-col gap-3 px-5 py-5 text-[0.95rem] leading-relaxed">
+								<div class="flex gap-4">
+									<dt class="text-base-900/60 w-14 shrink-0 text-sm leading-relaxed">日時</dt>
+									<dd>{ev.dates.map((d) => <span class="block">{d}</span>)}</dd>
+								</div>
+								<div class="flex gap-4">
+									<dt class="text-base-900/60 w-14 shrink-0 text-sm leading-relaxed">参加費</dt>
+									<dd>{ev.price.map((p) => <span class="block">{p}</span>)}</dd>
+								</div>
+								<div class="flex gap-4">
+									<dt class="text-base-900/60 w-14 shrink-0 text-sm leading-relaxed">人数</dt>
+									<dd>{ev.capacity.map((c) => <span class="block">{c}</span>)}</dd>
+								</div>
+								{ev.who.length > 0 && (
+									<div class="flex gap-4">
+										<dt class="text-base-900/60 w-14 shrink-0 text-sm leading-relaxed">対象</dt>
+										<dd>{ev.who.map((w) => <span class="inline-block">{w}</span>)}</dd>
+									</div>
+								)}
+								<div class="flex gap-4">
+									<dt class="text-base-900/60 w-14 shrink-0 text-sm leading-relaxed">会場</dt>
+									<dd>
+										<span class="block">{JANUARY.venueName}</span>
+										<a class="text-sm underline underline-offset-4" href={JANUARY.mapUrl} target="_blank" rel="noopener noreferrer">
+											{JANUARY.venueAddress}（地図）
+										</a>
+									</dd>
+								</div>
 							</dl>
-							<p data-jan-open class="text-base-900/70 mt-5 text-sm">
-								公式LINEで「{ev.keyword}」と送っていただくと、ご予約の書き方が届きます。
-							</p>
+
+							<div data-jan-open class="mt-6">
+								<Button href={JANUARY.lineUrl} target="_blank" rel="noopener noreferrer" variant="primary" class="w-full px-6 sm:w-auto">
+									公式LINEで予約する
+								</Button>
+								<p class="text-base-900/70 mt-3 text-sm leading-relaxed">
+									<span class="inline-block">友だち追加のあと、</span><span class="inline-block">「{ev.keyword}」と送ってください。</span>
+								</p>
+							</div>
 						</div>
 					</article>
 				))
 			}
 		</div>
+	</section>
 
-		<div data-jan-open class="mt-16 flex flex-col items-center gap-4 md:mt-24">
-			<Button href={JANUARY.lineUrl} target="_blank" rel="noopener noreferrer" variant="primary" class="px-10">
-				公式LINEで予約する
-			</Button>
-			<p class="text-base-900/60 text-center text-sm">
-				友だち追加のあと、メニューの「1月の会」か、会の名前を送ってください。
-			</p>
+	<!-- ご予約の流れ -->
+	<section data-jan-open class="bg-primary-100/30 py-16 md:py-24">
+		<div class="site-container">
+			<div class="mx-auto max-w-2xl">
+				<h2 class="font-heading-1 text-center text-2xl tracking-wide md:text-3xl">ご予約の流れ</h2>
+				<ol class="mt-10 flex flex-col gap-7">
+					{
+						steps.map((s, i) => (
+							<li class="flex gap-5">
+								<span class="font-heading-1 text-primary-500 border-primary-300 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border text-lg [font-variant-numeric:lining-nums]">
+									{i + 1}
+								</span>
+								<div class="pt-1.5">
+									<p class="font-heading-1 text-lg">{s.t}</p>
+									<p class="description mt-1 text-[0.95rem] leading-relaxed">
+										{s.d.map((d) => <span class="inline-block">{d}</span>)}
+									</p>
+								</div>
+							</li>
+						))
+					}
+				</ol>
+				<div class="mt-12 flex flex-col items-center gap-3">
+					<Button href={JANUARY.lineUrl} target="_blank" rel="noopener noreferrer" variant="primary" class="w-full px-10 sm:w-auto">
+						公式LINEで予約する
+					</Button>
+					<p class="text-base-900/60 text-center text-sm leading-relaxed">
+						<span class="inline-block">「1月の会」と送ると、</span><span class="inline-block">3つの会の案内が届きます。</span>
+					</p>
+				</div>
+			</div>
 		</div>
 	</section>
 
