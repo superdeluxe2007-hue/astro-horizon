@@ -1,0 +1,83 @@
+---
+/**
+ * 1月の会（2027年1月・大人を休む日）。季節限定のページ。
+ * 値はすべて src/data/events-2027-01.ts から読む（ここに値を書かない）。
+ * 2026-12-13 下書き（Instagram のプロフィール・Google マップの投稿・公式LINE の配信の行き先）。
+ */
+import Button from "@components/Button/Button.astro";
+import { JANUARY, JANUARY_EVENTS } from "@/data/events-2027-01";
+import { breadcrumbSchema } from "@/lib/structured-data";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
+
+const schemas = [breadcrumbSchema([{ label: "ホーム", to: "/" }, { label: "1月の会", to: "/january/" }])];
+const description = `福山の「大人を休む日」1月の会。花の会（1月15日・16日）、キンパの会（1月22日・23日）、ワインの会（1月30日）。会場は${JANUARY.venue}。ご予約はEnleeの公式LINEから。`;
+---
+
+<BaseLayout title="1月の会" description={description} heroImage={JANUARY.heroImage} schemas={schemas}>
+	<section class="site-container pt-24 md:pt-36">
+		<div class="mx-auto max-w-2xl text-center">
+			<p class="h3 text-primary-500 uppercase">January {JANUARY.year}</p>
+			<h1 class="h2 mt-4">大人を休む日・1月の会</h1>
+			<p class="description mt-6 lg:text-lg">
+				花を束ねる昼、キンパを巻く夜、ワインを温める夜。1月は、姉妹店のKOKONで3つの会をひらきます。主催は「大人を休む日」、EnleeとKOKONが協力しています。
+			</p>
+			<p class="text-base-900/70 mt-4 text-sm">会場はどれも {JANUARY.venue}</p>
+		</div>
+
+		<div data-jan-closed class="hidden">
+			<p class="border-primary-200 mx-auto mt-10 max-w-2xl border-2 px-6 py-6 text-center">
+				1月の会は、すべて終了いたしました。ご参加いただいたみなさま、ありがとうございました。
+			</p>
+		</div>
+	</section>
+
+	<section class="site-container py-16 md:py-24">
+		<div class="mx-auto flex max-w-4xl flex-col gap-16 md:gap-24">
+			{
+				JANUARY_EVENTS.map((ev, i) => (
+					<article id={ev.id} class={`grid items-center gap-8 md:grid-cols-2 md:gap-12 ${i % 2 ? "md:[&>*:first-child]:order-2" : ""}`}>
+						<div class="relative aspect-[4/5] overflow-hidden">
+							<Image src={ev.image} alt={ev.alt} width={560} densities={[1.5, 2]} class="h-full w-full object-cover" />
+							{ev.imageNote && <span class="absolute top-2 right-3 text-xs text-white/85">{ev.imageNote}</span>}
+						</div>
+						<div>
+							<p class="text-primary-500 text-sm tracking-[0.25em] uppercase">
+								{ev.en}
+								{ev.vol && <span class="ml-2 tracking-normal normal-case italic">{ev.vol}</span>}
+							</p>
+							<h2 class="h3 mt-3">{ev.name}</h2>
+							<p class="font-heading-1 mt-3 text-lg">{ev.catch}</p>
+							<p class="description mt-4 text-sm leading-relaxed">{ev.description}</p>
+							<dl class="mt-6 flex flex-col gap-2 text-sm">
+								<div class="flex gap-4"><dt class="text-base-900/60 w-16 shrink-0">日時</dt><dd>{ev.dates.map((d) => <span class="block">{d}</span>)}</dd></div>
+								<div class="flex gap-4"><dt class="text-base-900/60 w-16 shrink-0">参加費</dt><dd>{ev.price}</dd></div>
+								<div class="flex gap-4"><dt class="text-base-900/60 w-16 shrink-0">人数</dt><dd>{ev.capacity}</dd></div>
+								{ev.who && <div class="flex gap-4"><dt class="text-base-900/60 w-16 shrink-0">対象</dt><dd>{ev.who}</dd></div>}
+							</dl>
+							<p data-jan-open class="text-base-900/70 mt-5 text-sm">
+								公式LINEで「{ev.keyword}」と送っていただくと、ご予約の書き方が届きます。
+							</p>
+						</div>
+					</article>
+				))
+			}
+		</div>
+
+		<div data-jan-open class="mt-16 flex flex-col items-center gap-4 md:mt-24">
+			<Button href={JANUARY.lineUrl} target="_blank" rel="noopener noreferrer" variant="primary" class="px-10">
+				公式LINEで予約する
+			</Button>
+			<p class="text-base-900/60 text-center text-sm">
+				友だち追加のあと、メニューの「1月の会」か、会の名前を送ってください。
+			</p>
+		</div>
+	</section>
+
+	<script define:vars={{ until: JANUARY.until }}>
+		if (Date.now() > new Date(until).getTime()) {
+			document.querySelectorAll("[data-jan-open]").forEach((el) => el.classList.add("hidden"));
+			document.querySelectorAll("[data-jan-closed]").forEach((el) => el.classList.remove("hidden"));
+		}
+	</script>
+</BaseLayout>
