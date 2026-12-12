@@ -56,6 +56,28 @@ const today = new Date();
 			</a>
 		</div>
 
+		<!-- 関連サイト（KOKON・MAIA・大人を休む日・GDN）。スマホでは1行に1つ。2026-12-13 に1行の文字リンクから広げた -->
+		<div class="mx-auto mt-10 max-w-3xl text-center">
+			<p class="text-primary-500 text-sm tracking-widest">関連サイト</p>
+			<ul class="mt-4 grid gap-4 sm:grid-cols-2 md:grid-cols-4">
+				{
+					[
+						{ href: "https://kokon-fukuyama.com/", name: "KOKON", note: "レンタルスペース（福山市明治町）" },
+						{ href: "https://www.maia-wedding.jp/", name: "MAIA wedding", note: "ウェディング・フォトウェディング" },
+						{ href: "https://www.instagram.com/otona.off.hiroshima/", name: "大人を休む日", note: "季節の会（Instagram）" },
+						{ href: "https://gdnfukuyama.com/", name: "Good Day Neighbors", note: "中央公園のイベント" },
+					].map((s) => (
+						<li>
+							<a href={s.href} target="_blank" rel="noopener" class="group block">
+								<span class="group-hover:text-primary-500 underline underline-offset-4 transition">{s.name}</span>
+								<span class="text-base-900/60 mt-1 block text-sm">{s.note}</span>
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+
 		<!-- copyright -->
 		<div class="mt-8 flex flex-col items-center gap-2 text-sm opacity-80">
 			<div class="flex gap-4">
@@ -72,12 +94,6 @@ const today = new Date();
 					プライバシーポリシー
 				</a>
 			</div>
-			{/* 関連サイト・運営（小さく1行。メニューや予約の手前には置かない・2026-11-13） */}
-			<p class="mt-2 text-center leading-relaxed">
-				関連サイト：<a href="https://kokon-fukuyama.com/" target="_blank" rel="noopener" class="hover:text-primary-500 underline underline-offset-4 transition">レンタルスペース KOKON（福山市明治町）</a>
-				<span class="mx-1">／</span>
-				<a href="https://gdnfukuyama.com/" target="_blank" rel="noopener" class="hover:text-primary-500 underline underline-offset-4 transition">中央公園のイベント Good Day Neighbors</a>
-			</p>
 			<p>運営：株式会社SPDX</p>
 			<p class="mb-2">&copy; {today.getFullYear()} {siteData.name}. All rights reserved.</p>
 		</div>

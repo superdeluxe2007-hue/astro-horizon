@@ -1,0 +1,59 @@
+---
+/**
+ * 1月の会（大人を休む日）のお知らせ枠。トップページに置く。
+ * JANUARY.noticeFrom〜JANUARY.until の間だけ出す（ブラウザ側で判定・最初は隠しておく）。
+ * クリスマスの枠（XmasNotice）が 12/17 で消えた翌日から、同じ場所に出る。
+ * 値は src/data/events-2027-01.ts から読む。枠が狭いので日付は曜日を外して出す（くわしくは /january/ に）。
+ */
+import { JANUARY, JANUARY_EVENTS } from "@/data/events-2027-01";
+import { Image } from "astro:assets";
+
+interface Props {
+	class?: string;
+}
+const { class: className } = Astro.props as Props;
+---
+
+<aside data-jan-notice class:list={["site-container hidden", className]}>
+	<a
+		href="/january/"
+		class="border-primary-200 hover:bg-primary-50 mx-auto flex max-w-3xl items-center gap-5 border-2 p-4 transition md:gap-8 md:p-6"
+	>
+		<div class="aspect-square w-24 shrink-0 overflow-hidden md:w-32">
+			<Image src={JANUARY.heroImage} alt="淡いピンクのチューリップ" width={160} densities={[1.5, 2]} class="h-full w-full object-cover" />
+		</div>
+		<div>
+			<p class="text-primary-500 text-sm tracking-widest uppercase [font-variant-numeric:lining-nums]">January {JANUARY.year}</p>
+			<p class="font-heading-1 mt-1 text-lg md:text-xl [font-variant-numeric:lining-nums]">
+				<span class="inline-block">大人を休む日</span>
+				<span class="inline-block">1月の会</span>
+			</p>
+			<ul class="text-base-900/70 mt-1 text-sm leading-relaxed">
+				{
+					JANUARY_EVENTS.map((ev) => (
+						<li>
+							<span class="inline-block">{ev.name}</span>
+							<span class="ml-1 inline-block whitespace-nowrap">{ev.short.replace(/（.）/g, "")}</span>
+						</li>
+					))
+				}
+			</ul>
+			<span class="text-primary-500 mt-2 inline-block text-sm underline">くわしく見る →</span>
+		</div>
+	</a>
+</aside>
+
+<script is:inline define:vars={{ from: JANUARY.noticeFrom, until: JANUARY.until }}>
+	(function () {
+		function apply() {
+			var now = Date.now();
+			var open = now >= new Date(from).getTime() && now <= new Date(until).getTime();
+			document.querySelectorAll("[data-jan-notice]").forEach(function (el) {
+				if (open) el.classList.remove("hidden");
+				else el.remove();
+			});
+		}
+		apply();
+		document.addEventListener("astro:page-load", apply);
+	})();
+</script>

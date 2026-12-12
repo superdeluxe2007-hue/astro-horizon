@@ -50,6 +50,12 @@ const navConfig: navItem[] = [
 				link: "https://www.maia-wedding.jp/",
 				newTab: true,
 			},
+			{
+				// 会場だけ借りたい会・80名様までの立食は姉妹店の KOKON。外のサイトなので別タブ（2026-12-13 本人「その案で進めて」）
+				text: "レンタルスペース（KOKON）",
+				link: "https://kokon-fukuyama.com/",
+				newTab: true,
+			},
 		],
 	},
 	{
