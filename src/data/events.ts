@@ -1,47 +1,78 @@
 /**
- * イベントのページ /events/ の値（2026-12-13 新設）。
- * 本人「今後コンテンツとして継続していきたい」「今から見たい人が見られないのは不親切」。
- * 月ごとの会を1件ずつ足していく。`until` を過ぎた会はページから自動で外れる（ブラウザ側で判定）。
- * 1つのページで済む会は、ここに中身を書く（12月の会）。専用ページがある会は `link` だけ持つ（1月の会 → /january/）。
+ * イベントのページ /events/ の値（2026-12-13 新設・同日 会ごとに作り直し）。
+ * 本人「今後コンテンツとして継続していきたい」「インスタで使ったトップの画像をメインにして、何枚かスクロールできるように」
+ *   「紹介文が短すぎて、結局どんな会かわからない」。
+ * 1つの会＝1件。`until` を過ぎた会はページから自動で外れる（ブラウザ側で判定）。次の会は EVENTS に1件足すだけ。
+ * 画像は Instagram の告知と同じもの（1枚目＝トップ）。元は LLM Wiki の raw/ 配下（各件のコメントに出どころ）。
+ * 文は告知の本文と、本人・先生との打ち合わせで決まったことだけで書く（決まっていないことは書かない）。
  * 公開リポジトリなので、お客様・先生のお名前は書かない。
  */
-import obanzai66 from "@assets/images/events-2026-12/obanzai-66.jpg";
-import flowerImage from "@assets/images/events-2027-01/flower-tulip-091.jpg";
-import { JANUARY, JANUARY_EVENTS } from "@/data/events-2027-01";
+import temaki1 from "@assets/images/events/temaki/1-top.jpg";
+import temaki2 from "@assets/images/events/temaki/2-noren.jpg";
+import temaki3 from "@assets/images/events/temaki/3-obanzai.jpg";
+import temaki4 from "@assets/images/events/temaki/4-ohachi.jpg";
+import temaki5 from "@assets/images/events/temaki/5-nigiwai.jpg";
+import temaki6 from "@assets/images/events/temaki/6-kanban.jpg";
+import flower1 from "@assets/images/events/flower/1-top.jpg";
+import flower2 from "@assets/images/events/flower/2-photo.jpg";
+import flower3 from "@assets/images/events/flower/3-photo.jpg";
+import flower4 from "@assets/images/events/flower/4-annai.jpg";
+import kimbap1 from "@assets/images/events/kimbap/1-top.jpg";
+import kimbap2 from "@assets/images/events/kimbap/2-konnakai.jpg";
+import wine1 from "@assets/images/events/wine/1-top.jpg";
+import wine2 from "@assets/images/events/wine/2-annai.jpg";
+import wine3 from "@assets/images/events/wine/3-photo.jpg";
+
+export const EVENTS_LINE_URL = "https://lin.ee/ngJUcCC";
 
 export interface EventItem {
 	id: string;
+	/** 「12月の会」「1月の会」 */
+	month: string;
 	/** 小見出し（英字） */
 	en: string;
-	/** 「12月の会」など */
-	label: string;
 	title: string[];
-	image: ImageMetadata;
-	alt: string;
-	lead: string[];
-	/** 日時・会場・参加費などの表 */
+	catch?: string[];
+	/** 1枚目が Instagram のトップ。横にめくれる */
+	images: { src: ImageMetadata; alt: string }[];
+	/** 画像の右下に出す注記（生成画像・昔の写真など） */
+	imageNote?: string;
+	/** 紹介文。1段落＝1要素、段落の中は句ごとの塊 */
+	body: string[][];
+	/** 「こんな会です」 */
+	points?: string[];
 	facts: { k: string; v: string[] }[];
-	/** 参加費に含まれるもの 等 */
 	includes?: { title: string; items: string[] };
-	/** ご予約・当日の案内（1行ずつ） */
-	note?: string[];
-	/** 専用ページがあればそこへ */
-	link?: { href: string; text: string };
-	/** この時刻を過ぎたらページから外す */
+	/** ご予約・当日の案内 */
+	howto: string[];
+	/** 公式LINEで送る言葉（予約を受けている会だけ） */
+	keyword?: string;
+	host?: string;
 	until: string;
 }
 
 export const EVENTS: EventItem[] = [
 	{
 		// 正本: LLM Wiki businesses/enlee/event-2026-12-temaki・公式LINE の応答「12月の会」
+		// 画像・文: raw/businesses/enlee/self-events-2026-27/投稿セット/よっしー版・キャプション_よっしー版.txt（Instagram に投稿済み）
 		// 予約は 12/12 で終了・当日のみ ¥4,000（2026-12-12 本人）。12/19 の夜はパーティーのみの営業（2026-12-13 本人「A」）
-		id: "december",
+		id: "temaki",
+		month: "12月の会",
 		en: "December 2026",
-		label: "12月の会",
 		title: ["おばんざい渚の", "手巻き寿司パーティー"],
-		image: obanzai66,
-		alt: "おばんざいの大皿が並ぶテーブル",
-		lead: ["KOKONで好評だった", "「おばんざい渚」が、", "Enleeで手巻き寿司パーティーとして", "復活します。", "お気軽にお越しください。"],
+		images: [
+			{ src: temaki1, alt: "おばんざい渚の手巻き寿司パーティーの告知。12月19日（土）18時〜21時、会場Enlee" },
+			{ src: temaki2, alt: "「渚」ののれんの前に立つスタッフ" },
+			{ src: temaki3, alt: "大皿に盛ったおばんざい" },
+			{ src: temaki4, alt: "鉢に盛ったおばんざいが並ぶカウンター" },
+			{ src: temaki5, alt: "おばんざいを囲んでにぎわう店内" },
+			{ src: temaki6, alt: "「福おばんざい 渚」の立て看板" },
+		],
+		imageNote: "写真は、KOKONで開いていた頃の「おばんざい渚」です",
+		body: [
+			["KOKONで好評だった", "「おばんざい渚」が、", "Enleeで手巻き寿司パーティーとして", "復活します。"],
+			["海苔を首から下げて、", "好きなところで巻く。", "焼き牡蠣とおでん、", "日本酒の熱燗もご用意して、", "半スタンディングで楽しむ、", "小さな忘年会です。"],
+		],
 		facts: [
 			{ k: "日時", v: ["12月19日（土）", "18:00〜21:00"] },
 			{ k: "会場", v: ["Enlee（福山市中央公園内）"] },
@@ -51,20 +82,102 @@ export const EVENTS: EventItem[] = [
 			title: "参加費に含まれるもの",
 			items: ["手巻き寿司とおでん（なくなり次第終了）", "焼き牡蠣（おひとり様2個まで）", "お好きなドリンク1杯"],
 		},
-		note: ["ご予約の受付は終了しました。", "当日は18:00〜21:00のお好きな時間に、", "そのままお越しください。", "この夜は、パーティーのみの営業です。"],
+		howto: ["ご予約の受付は終了しました。", "当日は18:00〜21:00のお好きな時間に、", "そのままお越しください。", "この夜は、パーティーのみの営業です。"],
 		until: "2026-12-19T21:00:00+09:00",
 	},
 	{
-		id: "january",
-		en: `January ${JANUARY.year}`,
-		label: "1月の会",
-		title: ["大人を休む日", "1月の会"],
-		image: flowerImage,
-		alt: "淡いピンクのチューリップ",
-		lead: ["花を束ねる昼、", "キンパを巻く夜、", "ワインを温める夜。", "姉妹店のKOKONで", "3つの会をひらきます。"],
-		facts: JANUARY_EVENTS.map((ev) => ({ k: ev.name, v: [ev.short] })),
-		note: ["ご予約は、Enleeの公式LINEから。"],
-		link: { href: "/january/", text: "1月の会をくわしく見る" },
-		until: JANUARY.until,
+		// 正本: LLM Wiki businesses/enlee/flower-workshop-2027・businesses/konkatsu/sns-roadmap-2027-01
+		// 画像・文: raw/businesses/enlee/flower-workshop-2027/out/joint_*（12/14 の本告知のカルーセル4枚）・本文_本告知_2026-12-14.md
+		// 終わりの時刻 12:00 は本人がスタッフへ送った文「終わりは12:00の予定」（2026-12-13）から
+		id: "flower",
+		month: "1月の会",
+		en: "Flower Table vol.1 — Tulip",
+		title: ["花の会"],
+		catch: ["ちいさな春を、", "手のひらに。"],
+		images: [
+			{ src: flower1, alt: "FLOWER TABLE 花の会の告知。2027年1月15日・16日、チューリップのアレンジ" },
+			{ src: flower2, alt: "テーブルに飾られたチューリップと春の花" },
+			{ src: flower3, alt: "淡いピンクのチューリップ" },
+			{ src: flower4, alt: "花の会のご案内。日にち、時間、会場、参加費、人数" },
+		],
+		body: [
+			["1月に、花の会をひらきます。", "今回のお花は、チューリップ。"],
+			["お花の先生と一緒にアレンジして、", "ひと足早い春を", "おうちへ持ち帰る会です。"],
+			["おひとりでも、", "お花がはじめての方も、", "どうぞお気軽に。"],
+		],
+		// 終わりの時刻は告知に書かない（2026-12-12 本人）
+		points: ["先生と一緒に、チューリップをアレンジします", "つくったお花は、そのまま持ち帰れます", "おひとりでも、はじめての方も大丈夫です"],
+		facts: [
+			{ k: "日時", v: ["1月15日（金）10:30〜", "1月16日（土）10:30〜"] },
+			{ k: "会場", v: ["KOKON（福山市明治町2-5）"] },
+			{ k: "参加費", v: ["¥6,000（税込）"] },
+			{ k: "人数", v: ["各日16名様まで", "（6名様から開催）"] },
+		],
+		howto: ["ご予約は、Enleeの公式LINEから。"],
+		keyword: "花の会",
+		host: "主催 大人を休む日／協力 Enlee・KOKON",
+		until: "2027-01-16T12:00:00+09:00",
+	},
+	{
+		// 正本: LLM Wiki businesses/konkatsu/event-2027-01-fukuyama・sns-roadmap-2027-01
+		// 画像・文: raw/businesses/konkatsu/otona-off-hiroshima-2027-01/kimbap-top/v2/out/本告知/（12/16 の本告知・生成画像）
+		id: "kimbap",
+		month: "1月の会",
+		en: "Kimbap",
+		title: ["キンパの会"],
+		catch: ["キンパを巻いて、", "乾杯しよう。"],
+		images: [
+			{ src: kimbap1, alt: "キンパの会の告知。1月22日（金）19時〜、1月23日（土）15時〜" },
+			{ src: kimbap2, alt: "キンパの会のご案内。好きな具を選んでキンパを自分で巻き、スパークリングワインで乾杯" },
+		],
+		imageNote: "画像はイメージです",
+		body: [
+			["福山のお店で、", "キンパ（韓国の海苔巻き）を", "自分で巻いて、", "スパークリングワインで乾杯する、", "少人数の会です。"],
+			["手を動かしながらなので、", "はじめての人とも", "自然に話せます。"],
+		],
+		points: ["好きな具を選んで、キンパを自分で巻きます", "巻けたら、スパークリングワインで乾杯", "男女8名様ずつの少人数です"],
+		facts: [
+			{ k: "日時", v: ["1月22日（金）19:00〜", "1月23日（土）15:00〜"] },
+			{ k: "会場", v: ["KOKON（福山市明治町2-5）"] },
+			{ k: "参加費", v: ["男性 ¥6,500（税込）", "女性 ¥4,500（税込）"] },
+			{ k: "人数", v: ["各回 男女8名様ずつ", "（6名様から開催）"] },
+			{ k: "対象", v: ["30代・40代のシングルの方"] },
+		],
+		howto: ["ご予約は、Enleeの公式LINEから。"],
+		keyword: "キンパ",
+		host: "主催 大人を休む日",
+		until: "2027-01-23T17:00:00+09:00",
+	},
+	{
+		// 正本: LLM Wiki businesses/konkatsu/wine-night-2027-02-miyaoka（その13・12/12 の打ち合わせで決まった中身）
+		// 画像・文: raw/businesses/konkatsu/hotwine-cookie-2027/sns-2027-01-30/out/vol01_top_282・vol01_2_ご案内・img/356（12/18 の本告知）
+		id: "wine",
+		month: "1月の会",
+		en: "Wine Table vol.1 — Hot Wine",
+		title: ["ワインの会"],
+		catch: ["あったかい一杯で、", "ゆるっと乾杯。"],
+		images: [
+			{ src: wine1, alt: "WINE TABLE ワインの会の告知。2027年1月30日（土）18時〜" },
+			{ src: wine2, alt: "ワインの会のご案内。日にち、時間、会場、内容、対象、参加費" },
+			{ src: wine3, alt: "灯りのともる夜のKOKONの店内" },
+		],
+		body: [
+			["ソムリエと一緒に、", "ホットワインをつくる夜をひらきます。"],
+			["スパイスや果物を混ぜて、", "温めて、卓ごとに乾杯。"],
+			["ワインのこと、", "知らなくて大丈夫です。"],
+		],
+		// 告知では「おつまみ付き」ではなく「軽食付き」（2026-12-12 本人）
+		points: ["6名様ほどのグループに分かれて、卓ごとにつくります", "レシピをお渡しするので、おうちでもつくれます", "軽食とドリンクが付いています"],
+		facts: [
+			{ k: "日時", v: ["1月30日（土）18:00〜"] },
+			{ k: "会場", v: ["KOKON（福山市明治町2-5）"] },
+			{ k: "参加費", v: ["男性 ¥6,500（税込）", "女性 ¥4,500（税込）"] },
+			{ k: "人数", v: ["16名様まで", "（6名様から開催）"] },
+			{ k: "対象", v: ["30代・40代のシングルの方"] },
+		],
+		howto: ["ご予約は、Enleeの公式LINEから。"],
+		keyword: "ワイン",
+		host: "主催 大人を休む日／協力 KOKON",
+		until: "2027-01-30T23:59:59+09:00",
 	},
 ];
