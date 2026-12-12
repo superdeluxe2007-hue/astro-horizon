@@ -8,7 +8,8 @@
  * 値の正本は LLM Wiki の businesses/enlee/event-2026-12-temaki と公式LINE の応答「12月の会」。
  */
 import { Image } from "astro:assets";
-import obanzai from "@assets/images/events/temaki/obanzai-66.jpg";
+// 画像は Instagram の告知のトップ（2026-12-13 本人「インスタのトップで使った画像に」）。縦 4:5 のまま全体を見せる
+import obanzai from "@assets/images/events/temaki/1-top.jpg";
 
 interface Props {
 	class?: string;
@@ -22,8 +23,8 @@ const until = "2026-12-19T21:00:00+09:00";
 		href="/events/#temaki"
 		class="border-primary-200 hover:bg-primary-50 mx-auto flex max-w-3xl items-center gap-5 border-2 p-4 transition md:gap-8 md:p-6"
 	>
-		<div class="aspect-square w-24 shrink-0 overflow-hidden md:w-32">
-			<Image src={obanzai} alt="おばんざいの大皿が並ぶテーブル" width={160} densities={[1.5, 2]} class="h-full w-full object-cover" />
+		<div class="aspect-[4/5] w-24 shrink-0 overflow-hidden md:w-32">
+			<Image src={obanzai} alt="おばんざい渚の手巻き寿司パーティーの告知" width={160} densities={[1.5, 2]} class="h-full w-full object-cover" />
 		</div>
 		<div>
 			<p class="text-primary-500 text-sm tracking-widest uppercase [font-variant-numeric:lining-nums]">December 2026</p>

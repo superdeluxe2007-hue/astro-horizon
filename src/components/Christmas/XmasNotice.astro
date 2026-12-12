@@ -25,10 +25,18 @@ const { class: className } = Astro.props as Props;
 		</div>
 		<div>
 			<p class="text-primary-500 text-sm tracking-widest uppercase">Christmas {XMAS.year}</p>
-			<p class="font-heading-1 mt-1 text-lg md:text-xl">クリスマスのケーキ・オードブル ご予約受付中</p>
-			<p class="text-base-900/70 mt-1 text-sm">
-				ご予約は{XMAS.deadlineLabel}まで／お受け取りは{XMAS.pickupDays.join("・")}
+			<p class="font-heading-1 mt-1 text-lg md:text-xl">
+				<span class="inline-block">クリスマスの</span><span class="inline-block">ケーキ・オードブル</span>
+				<span class="inline-block">ご予約受付中</span>
 			</p>
+			<!-- スマホで日付の途中が折れないよう、1行ずつに分けた（2026-12-13） -->
+			<ul class="text-base-900/70 mt-1 text-sm leading-relaxed [font-variant-numeric:lining-nums]">
+				<li><span class="inline-block whitespace-nowrap">ご予約は{XMAS.deadlineLabel}まで</span></li>
+				<li>
+					<span class="inline-block whitespace-nowrap">お受け取りは</span>
+					{XMAS.pickupDays.map((d, i) => <span class="inline-block whitespace-nowrap">{d}{i < XMAS.pickupDays.length - 1 ? "・" : ""}</span>)}
+				</li>
+			</ul>
 			<span class="text-primary-500 mt-2 inline-block text-sm underline">くわしく見る →</span>
 		</div>
 	</a>

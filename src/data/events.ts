@@ -5,6 +5,7 @@
  * 1つの会＝1件。`until` を過ぎた会はページから自動で外れる（ブラウザ側で判定）。次の会は EVENTS に1件足すだけ。
  * 画像は Instagram の告知と同じもの（1枚目＝トップ）。元は LLM Wiki の raw/ 配下（各件のコメントに出どころ）。
  * 文は告知の本文と、本人・先生との打ち合わせで決まったことだけで書く（決まっていないことは書かない）。
+ * 「協力 Enlee・KOKON」は出さない（2026-12-13 本人「Enlee と KOKON が協力しています、の文章はなしに」）。
  * 公開リポジトリなので、お客様・先生のお名前は書かない。
  */
 import temaki1 from "@assets/images/events/temaki/1-top.jpg";
@@ -115,7 +116,7 @@ export const EVENTS: EventItem[] = [
 		],
 		howto: ["ご予約は、Enleeの公式LINEから。"],
 		keyword: "花の会",
-		host: "主催 大人を休む日／協力 Enlee・KOKON",
+		host: "主催 大人を休む日",
 		until: "2027-01-16T12:00:00+09:00",
 	},
 	{
@@ -177,7 +178,7 @@ export const EVENTS: EventItem[] = [
 		],
 		howto: ["ご予約は、Enleeの公式LINEから。"],
 		keyword: "ワイン",
-		host: "主催 大人を休む日／協力 KOKON",
+		host: "主催 大人を休む日",
 		until: "2027-01-30T23:59:59+09:00",
 	},
 ];
