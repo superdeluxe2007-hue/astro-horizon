@@ -154,9 +154,14 @@ const description =
 									<Button href={ev.formUrl} target="_blank" rel="noopener noreferrer" variant="primary" class="w-full px-6 sm:w-auto">
 										フォームで予約する
 									</Button>
+									{ev.keyword && (
+										<p class="text-base-900/70 mt-3 text-sm leading-relaxed">
+											<span class="inline-block">ご質問は、</span><a class="inline-block underline underline-offset-4" href={EVENTS_LINE_URL} target="_blank" rel="noopener noreferrer">Enleeの公式LINE</a><span class="inline-block">へどうぞ。</span>
+										</p>
+									)}
 								</div>
 							)}
-							{ev.keyword && (
+							{ev.keyword && !ev.formUrl && (
 								<div class="mt-5">
 									<Button href={EVENTS_LINE_URL} target="_blank" rel="noopener noreferrer" variant="primary" class="w-full px-6 sm:w-auto">
 										公式LINEで予約する
@@ -181,7 +186,7 @@ const description =
 	<section class="bg-primary-100/30 py-14 md:py-20">
 		<div class="site-container mx-auto max-w-2xl text-center">
 			<p class="description text-[0.95rem] leading-relaxed">
-				<span class="inline-block">会のご案内やご予約は、</span><span class="inline-block">Enleeの公式LINEで承っています。</span>
+				<span class="inline-block">会のご予約はフォームで、</span><span class="inline-block">ご質問はEnleeの公式LINEで承っています。</span>
 			</p>
 			<Button href={EVENTS_LINE_URL} target="_blank" rel="noopener noreferrer" variant="outline" class="mt-6 w-full px-8 sm:w-auto">
 				公式LINEを開く

@@ -11,6 +11,8 @@ import wineImage from "@assets/images/events-2027-01/wine-bottles-282.jpg";
 export const JANUARY = {
 	year: 2027,
 	lineUrl: "https://lin.ee/ngJUcCC",
+	// ご予約フォーム（2026-12-14 本人「1月会の予約フォームを整えて」→「はい、進めて」）。会ごとに設問が分かれる1本
+	formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfdK1PZs4SRMKX1wJKCNp-OxUT_vU0k-os05YBx3LsHFta94g/viewform",
 	// 主催「大人を休む日」の Instagram（会の様子・次の会のお知らせ）
 	instagramUrl: "https://www.instagram.com/otona.off.hiroshima/",
 	instagramHandle: "@otona.off.hiroshima",
@@ -39,6 +41,7 @@ export const JANUARY_EVENTS = [
 		capacity: ["各日16名様まで", "6名様から開催します"],
 		who: [] as string[],
 		keyword: "花の会",
+		formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfdK1PZs4SRMKX1wJKCNp-OxUT_vU0k-os05YBx3LsHFta94g/viewform",
 		image: flowerImage,
 		alt: "淡いピンクのチューリップ",
 		imageNote: "",
@@ -56,6 +59,7 @@ export const JANUARY_EVENTS = [
 		capacity: ["各回 男女8名様ずつ", "6名様から開催します"],
 		who: ["30代・40代の", "シングルの方"],
 		keyword: "キンパ",
+		formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfdK1PZs4SRMKX1wJKCNp-OxUT_vU0k-os05YBx3LsHFta94g/viewform",
 		image: kimbapImage,
 		alt: "テーブルでキンパを巻く人たち",
 		imageNote: "画像はイメージです",
@@ -73,6 +77,8 @@ export const JANUARY_EVENTS = [
 		capacity: ["16名様まで", "6名様から開催します"],
 		who: ["20代・30代の", "シングルの方"],
 		keyword: "ワイン",
+		// ワインの会が選ばれた状態で開く
+		formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfdK1PZs4SRMKX1wJKCNp-OxUT_vU0k-os05YBx3LsHFta94g/viewform?usp=pp_url&entry.1134427670=%E3%83%AF%E3%82%A4%E3%83%B3%E3%81%AE%E4%BC%9A%E3%80%801%E6%9C%8830%E6%97%A5%EF%BC%88%E5%9C%9F%EF%BC%8918%3A00%E3%80%9C",
 		image: wineImage,
 		alt: "木のテーブルに並んだ赤ワインのボトル",
 		imageNote: "",

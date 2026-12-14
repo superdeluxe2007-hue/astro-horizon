@@ -16,10 +16,10 @@ const schemas = [breadcrumbSchema([{ label: "ホーム", to: "/" }, { label: "1�
 const description = `福山の「大人を休む日」1月の会。花の会（1月15日・16日）、キンパの会（1月22日・23日）、ワインの会（1月30日）。会場は${JANUARY.venue}。ご予約はEnleeの公式LINEから。`;
 
 const steps = [
-	{ t: "友だち追加", d: ["下のボタンから", "Enleeの公式LINEを", "友だち追加します。"] },
-	{ t: "会の名前を送る", d: ["「花の会」「キンパ」「ワイン」の", "どれかを送ってください。"] },
-	{ t: "お名前などを返信", d: ["ご予約の書き方が", "すぐに届きます。", "お名前やご希望の日を", "お送りください。"] },
-	{ t: "確定のご連絡", d: ["内容を確かめて、", "お店からご返信します。"] },
+	{ t: "フォームを開く", d: ["下のボタンから、", "ご予約フォームを開きます。"] },
+	{ t: "会と日にちを選ぶ", d: ["ご希望の会と日にちを選んで、", "お名前などを入力します。"] },
+	{ t: "確認のメール", d: ["送信すると、", "ご予約の確認メールが", "すぐに届きます。"] },
+	{ t: "開催のご連絡", d: ["6名様に満たない回は、", "開催を見合わせることがあります。", "その場合は、こちらからご連絡します。"] },
 ];
 ---
 
@@ -134,11 +134,11 @@ const steps = [
 							</dl>
 
 							<div data-jan-open class="mt-6">
-								<Button href={JANUARY.lineUrl} target="_blank" rel="noopener noreferrer" variant="primary" class="w-full px-6 sm:w-auto">
-									公式LINEで予約する
+								<Button href={ev.formUrl} target="_blank" rel="noopener noreferrer" variant="primary" class="w-full px-6 sm:w-auto">
+									フォームで予約する
 								</Button>
 								<p class="text-base-900/70 mt-3 text-sm leading-relaxed">
-									<span class="inline-block">友だち追加のあと、</span><span class="inline-block">「{ev.keyword}」と送ってください。</span>
+									<span class="inline-block">ご質問は、</span><a class="inline-block underline underline-offset-4" href={JANUARY.lineUrl} target="_blank" rel="noopener noreferrer">Enleeの公式LINE</a><span class="inline-block">へどうぞ。</span>
 								</p>
 							</div>
 						</div>
@@ -171,12 +171,15 @@ const steps = [
 					}
 				</ol>
 				<div class="mt-12 flex flex-col items-center gap-3">
-					<Button href={JANUARY.lineUrl} target="_blank" rel="noopener noreferrer" variant="primary" class="w-full px-10 sm:w-auto">
-						公式LINEで予約する
+					<Button href={JANUARY.formUrl} target="_blank" rel="noopener noreferrer" variant="primary" class="w-full px-10 sm:w-auto">
+						フォームで予約する
 					</Button>
 					<p class="text-base-900/60 text-center text-sm leading-relaxed">
-						<span class="inline-block">「1月の会」と送ると、</span><span class="inline-block">3つの会の案内が届きます。</span>
+						<span class="inline-block">ご質問・変更・キャンセルは、</span><span class="inline-block">Enleeの公式LINEで承ります。</span>
 					</p>
+					<Button href={JANUARY.lineUrl} target="_blank" rel="noopener noreferrer" variant="outline" class="w-full px-10 sm:w-auto">
+						公式LINEを開く
+					</Button>
 					<div class="border-primary-200 mt-8 w-full max-w-md border-t pt-8 text-center">
 						<p class="description text-[0.95rem] leading-relaxed">
 							<span class="inline-block">会の様子や次の会のお知らせは、</span><span class="inline-block">Instagramで。</span>
