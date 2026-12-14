@@ -71,7 +71,7 @@ export const JANUARY_EVENTS = [
 		short: "1/30（土）",
 		price: ["男性 ¥6,500（税込）", "女性 ¥4,500（税込）"],
 		capacity: ["16名様まで", "6名様から開催します"],
-		who: ["30代・40代の", "シングルの方"],
+		who: ["20代・30代の", "シングルの方"],
 		keyword: "ワイン",
 		image: wineImage,
 		alt: "木のテーブルに並んだ赤ワインのボトル",
