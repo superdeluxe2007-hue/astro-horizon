@@ -49,6 +49,9 @@ export interface EventItem {
 	howto: string[];
 	/** 公式LINEで送る言葉（予約を受けている会だけ） */
 	keyword?: string;
+	/** 予約フォーム（フォームで受けている会だけ）。formUntil を過ぎるとボタンを隠す */
+	formUrl?: string;
+	formUntil?: string;
 	host?: string;
 	until: string;
 }
@@ -57,7 +60,8 @@ export const EVENTS: EventItem[] = [
 	{
 		// 正本: LLM Wiki businesses/enlee/event-2026-12-temaki・公式LINE の応答「12月の会」
 		// 画像・文: raw/businesses/enlee/self-events-2026-27/投稿セット/よっしー版・キャプション_よっしー版.txt（Instagram に投稿済み）
-		// 予約は 12/12 で終了・当日のみ ¥4,000（2026-12-12 本人）。12/19 の夜はパーティーのみの営業（2026-12-13 本人「A」）
+		// 予約は 12/12 で終了・当日のみ ¥4,000（2026-12-12 本人）→ 2026-12-14 本人「再開する（¥3,500・12/18まで）」でフォームの受付を再開。
+		// 12/19 の夜はパーティーのみの営業（2026-12-13 本人「A」）
 		id: "temaki",
 		month: "12月の会",
 		en: "December 2026",
@@ -78,13 +82,15 @@ export const EVENTS: EventItem[] = [
 		facts: [
 			{ k: "日時", v: ["12月19日（土）", "18:00〜21:00"] },
 			{ k: "会場", v: ["Enlee（福山市中央公園内）"] },
-			{ k: "参加費", v: ["¥4,000（おひとり様・税込）"] },
+			{ k: "参加費", v: ["ご予約 ¥3,500（12月18日（金）まで）", "当日 ¥4,000（おひとり様・税込）"] },
 		],
 		includes: {
 			title: "参加費に含まれるもの",
 			items: ["手巻き寿司とおでん（なくなり次第終了）", "焼き牡蠣（おひとり様2個まで）", "お好きなドリンク1杯"],
 		},
-		howto: ["ご予約の受付は終了しました。", "当日は18:00〜21:00のお好きな時間に、", "そのままお越しください。", "この夜は、パーティーのみの営業です。"],
+		howto: ["ご予約は12月18日（金）まで、", "フォームで承ります。", "当日は、ご予約なしでも", "18:00〜21:00のお好きな時間に", "お越しください。", "この夜は、パーティーのみの営業です。"],
+		formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfMISgyodE5OVWmQtVcuBcDAELvPF6_IageLFP6cAt07bXDng/viewform",
+		formUntil: "2026-12-18T23:59:59+09:00",
 		until: "2026-12-19T21:00:00+09:00",
 	},
 	{

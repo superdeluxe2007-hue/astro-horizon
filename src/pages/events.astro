@@ -149,6 +149,13 @@ const description =
 								{ev.howto.map((t) => <span class="inline-block">{t}</span>)}
 							</p>
 
+							{ev.formUrl && (
+								<div class="mt-5" data-form-until={ev.formUntil}>
+									<Button href={ev.formUrl} target="_blank" rel="noopener noreferrer" variant="primary" class="w-full px-6 sm:w-auto">
+										フォームで予約する
+									</Button>
+								</div>
+							)}
 							{ev.keyword && (
 								<div class="mt-5">
 									<Button href={EVENTS_LINE_URL} target="_blank" rel="noopener noreferrer" variant="primary" class="w-full px-6 sm:w-auto">
@@ -186,6 +193,10 @@ const description =
 		(function () {
 			function apply() {
 				var now = Date.now();
+				// 予約フォームの締め切りを過ぎたら、フォームのボタンだけ外す
+				document.querySelectorAll("[data-form-until]").forEach(function (el) {
+					if (now > new Date(el.getAttribute("data-form-until")).getTime()) el.remove();
+				});
 				document.querySelectorAll("[data-ev-until]").forEach(function (el) {
 					if (now > new Date(el.getAttribute("data-ev-until")).getTime()) el.remove();
 				});
