@@ -157,7 +157,7 @@ export const EVENTS: EventItem[] = [
 		month: "1月の会",
 		en: "Wine Table vol.1 — Hot Wine",
 		title: ["ワインの会"],
-		catch: ["あったかい一杯で、", "ゆるっと乾杯。"],
+		catch: ["ホットワインをつくって、", "乾杯しよう。"],
 		images: [
 			{ src: wine1, alt: "WINE TABLE ワインの会の告知。2027年1月30日（土）18時〜" },
 			{ src: wine2, alt: "ワインの会のご案内。日にち、時間、会場、内容、対象、参加費" },
