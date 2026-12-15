@@ -94,7 +94,15 @@ const today = new Date();
 					プライバシーポリシー
 				</a>
 			</div>
-			<p>運営：株式会社SPDX</p>
+			{/* 運営会社のサイト。2026-12-15 に spdx.co.jp が公開されたのでリンクにした */}
+			<p>
+				運営：<a
+					href="https://spdx.co.jp/"
+					target="_blank"
+					rel="noopener"
+					class="hover:text-primary-500 underline underline-offset-4 transition"
+				>株式会社SPDX</a>
+			</p>
 			<p class="mb-2">&copy; {today.getFullYear()} {siteData.name}. All rights reserved.</p>
 		</div>
 	</div>
