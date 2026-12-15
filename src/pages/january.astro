@@ -13,7 +13,7 @@ import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
 
 const schemas = [breadcrumbSchema([{ label: "ホーム", to: "/" }, { label: "1月の会", to: "/january/" }])];
-const description = `福山の「大人を休む日」1月の会。花の会（1月15日・16日）、キンパの会（1月22日・23日）、ワインの会（1月30日）。会場は${JANUARY.venue}。ご予約はEnleeの公式LINEから。`;
+const description = `福山の「大人を休む日」1月の会。花の会（1月15日・16日）、キンパの会（1月22日・23日）、ワインの会（1月30日）。会場は${JANUARY.venue}。ご予約・お申し込みはフォームから。`;
 
 const steps = [
 	{ t: "フォームを開く", d: ["下のボタンから、", "ご予約フォームを開きます。"] },
@@ -37,7 +37,7 @@ const steps = [
 				<span class="block">1月の会</span>
 			</h1>
 			<p class="description mx-auto mt-6 max-w-md text-[0.95rem] leading-loose md:text-lg">
-				<span class="inline-block">花を束ねる昼、</span><span class="inline-block">キンパを巻く夜、</span><span class="inline-block">ワインを温める夜。</span><br />
+				<span class="inline-block">花を生ける昼、</span><span class="inline-block">キンパを巻く夜、</span><span class="inline-block">ワインを温める夜。</span><br />
 				<span class="inline-block">1月は、姉妹店のKOKONで</span><span class="inline-block">3つの会をひらきます。</span>
 			</p>
 			<p class="text-base-900/60 mt-4 text-xs leading-relaxed">
@@ -124,6 +124,12 @@ const steps = [
 										<dd>{ev.who.map((w) => <span class="inline-block">{w}</span>)}</dd>
 									</div>
 								)}
+								{ev.order.length > 0 && (
+									<div class="flex gap-4">
+										<dt class="text-base-900/60 w-14 shrink-0 text-sm leading-relaxed">受付</dt>
+										<dd>{ev.order.map((o) => <span class="block">{o}</span>)}</dd>
+									</div>
+								)}
 								{ev.lottery.length > 0 && (
 									<div class="flex gap-4">
 										<dt class="text-base-900/60 w-14 shrink-0 text-sm leading-relaxed">抽選</dt>
@@ -141,7 +147,10 @@ const steps = [
 								</div>
 							</dl>
 
-							<div data-jan-open class="mt-6">
+							<p data-form-closed={ev.formUntil} class="border-primary-200 text-base-900/70 mt-6 hidden border px-5 py-4 text-center text-[0.95rem]">
+								<span class="inline-block">{ev.name}の受付は、</span><span class="inline-block">終了いたしました。</span>
+							</p>
+							<div data-jan-open data-form-until={ev.formUntil} class="mt-6">
 								<Button href={ev.formUrl} target="_blank" rel="noopener noreferrer" variant="primary" class="w-full px-6 sm:w-auto">
 									{ev.formLabel}
 								</Button>
@@ -179,11 +188,15 @@ const steps = [
 					}
 				</ol>
 				<div class="mt-12 flex flex-col items-center gap-3">
-					<Button href={JANUARY.formUrl} target="_blank" rel="noopener noreferrer" variant="primary" class="w-full px-10 sm:w-auto">
-						フォームを開く
-					</Button>
+					<!-- 最後の締切（ワインの会）を過ぎたら隠す -->
+					<div data-form-until={JANUARY_EVENTS[JANUARY_EVENTS.length - 1].formUntil} class="w-full text-center">
+						<Button href={JANUARY.formUrl} target="_blank" rel="noopener noreferrer" variant="primary" class="w-full px-10 sm:w-auto">
+							フォームを開く
+						</Button>
+					</div>
 					<p class="text-base-900/60 text-center text-sm leading-relaxed">
-						<span class="inline-block">ご質問・変更・キャンセルは、</span><span class="inline-block">Enleeの公式LINEで承ります。</span>
+						<span class="inline-block">ご質問は、</span><span class="inline-block">Enleeの公式LINEへどうぞ。</span><br />
+						<span class="inline-block">ご予約の変更・キャンセルは、</span><span class="inline-block">前日までに</span><span class="inline-block">公式LINEでご連絡ください。</span>
 					</p>
 					<Button href={JANUARY.lineUrl} target="_blank" rel="noopener noreferrer" variant="outline" class="w-full px-10 sm:w-auto">
 						公式LINEを開く
@@ -205,6 +218,13 @@ const steps = [
 	</section>
 
 	<script define:vars={{ until: JANUARY.until }}>
+		// 締切を過ぎた会は、ボタンを隠して「受付終了」を出す
+		document.querySelectorAll("[data-form-until]").forEach((el) => {
+			if (Date.now() > new Date(el.getAttribute("data-form-until")).getTime()) {
+				el.classList.add("hidden");
+				el.parentElement.querySelector("[data-form-closed]")?.classList.remove("hidden");
+			}
+		});
 		if (Date.now() > new Date(until).getTime()) {
 			document.querySelectorAll("[data-jan-open]").forEach((el) => el.classList.add("hidden"));
 			document.querySelectorAll("[data-jan-closed]").forEach((el) => el.classList.remove("hidden"));

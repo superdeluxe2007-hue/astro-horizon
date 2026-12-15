@@ -126,9 +126,11 @@ export const EVENTS: EventItem[] = [
 			{ k: "持ち物", v: ["なし（手ぶらでどうぞ）"] },
 			{ k: "参加費", v: ["¥6,000（税込）"] },
 			{ k: "人数", v: ["各日16名様まで", "（6名様から開催）"] },
+			{ k: "受付", v: ["先着順です", "定員になり次第、受付を終えます"] },
 		],
 		howto: ["ご予約は、下のフォームから。"],
 		keyword: "花の会",
+		formUntil: "2027-01-16T10:30:00+09:00",
 		formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfdK1PZs4SRMKX1wJKCNp-OxUT_vU0k-os05YBx3LsHFta94g/viewform",
 		host: "主催 大人を休む日",
 		until: "2027-01-16T12:00:00+09:00",
@@ -165,6 +167,7 @@ export const EVENTS: EventItem[] = [
 		keyword: "キンパ",
 		formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfdK1PZs4SRMKX1wJKCNp-OxUT_vU0k-os05YBx3LsHFta94g/viewform",
 		host: "主催 大人を休む日",
+		formUntil: "2027-01-20T23:59:59+09:00",
 		until: "2027-01-23T17:00:00+09:00",
 	},
 	{
@@ -181,13 +184,13 @@ export const EVENTS: EventItem[] = [
 			{ src: wine3, alt: "灯りのともる夜のKOKONの店内" },
 		],
 		body: [
-			["ソムリエと一緒に、", "ホットワインをつくる夜をひらきます。"],
-			["スパイスや果物を混ぜて、", "温めて、卓ごとに乾杯。"],
+			["ソムリエの宮岡 瞳さんと一緒に、", "ホットワインをつくる夜をひらきます。"],
+			["スパイスや果物を混ぜて、", "温めて、テーブルのみんなで乾杯。"],
 			["手を動かしながらなので、", "はじめての人とも自然に話せる、", "少人数のワインの恋活です。"],
 			["ワインのこと、", "知らなくて大丈夫です。"],
 		],
 		// 告知では「おつまみ付き」ではなく「軽食付き」（2026-12-12 本人）
-		points: ["6名様ほどのグループに分かれて、卓ごとにつくります", "レシピをお渡しするので、おうちでもつくれます", "軽食とドリンクが付いています"],
+		points: ["6名様ほどのテーブルに分かれて、みんなでつくります", "レシピをお渡しするので、おうちでもつくれます", "軽食付きで、ホットワイン以外の飲み物もご準備しています"],
 		facts: [
 			{ k: "日時", v: ["1月30日（土）18:00〜"] },
 			{ k: "会場", v: ["KOKON（福山市明治町2-5）"] },
@@ -202,6 +205,7 @@ export const EVENTS: EventItem[] = [
 		keyword: "ワイン",
 		formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfdK1PZs4SRMKX1wJKCNp-OxUT_vU0k-os05YBx3LsHFta94g/viewform?usp=pp_url&entry.1134427670=%E3%83%AF%E3%82%A4%E3%83%B3%E3%81%AE%E4%BC%9A%E3%80%801%E6%9C%8830%E6%97%A5%EF%BC%88%E5%9C%9F%EF%BC%8918%3A00%E3%80%9C",
 		host: "主催 大人を休む日",
+		formUntil: "2027-01-27T23:59:59+09:00",
 		until: "2027-01-30T23:59:59+09:00",
 	},
 ];
