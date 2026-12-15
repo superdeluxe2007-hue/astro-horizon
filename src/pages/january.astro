@@ -15,6 +15,9 @@ import { Icon } from "astro-icon/components";
 const schemas = [breadcrumbSchema([{ label: "ホーム", to: "/" }, { label: "1月の会", to: "/january/" }])];
 const description = `福山の「大人を休む日」1月の会。花の会（1月15日・16日）、キンパの会（1月22日・23日）、ワインの会（1月30日）。会場は${JANUARY.venue}。ご予約・お申し込みはフォームから。`;
 
+// 1行を「　」「、」の後で区切り、句の途中で折り返さないようにする（スマホ幅で「23:59まで」が割れないように）
+const chunks = (line: string) => line.split(/(?<=[　、])/);
+
 const steps = [
 	{ t: "フォームを開く", d: ["下のボタンから、", "ご予約フォームを開きます。"] },
 	{ t: "会と日にちを選ぶ", d: ["ご希望の会と日にちを選んで、", "お名前などを入力します。"] },
@@ -115,6 +118,10 @@ const steps = [
 									<dd>{ev.price.map((p) => <span class="block">{p}</span>)}</dd>
 								</div>
 								<div class="flex gap-4">
+									<dt class="text-base-900/60 w-14 shrink-0 text-sm leading-relaxed">お支払い</dt>
+									<dd>{JANUARY.payment.map((p) => <span class="block">{p}</span>)}</dd>
+								</div>
+								<div class="flex gap-4">
 									<dt class="text-base-900/60 w-14 shrink-0 text-sm leading-relaxed">人数</dt>
 									<dd>{ev.capacity.map((c) => <span class="block">{c}</span>)}</dd>
 								</div>
@@ -133,7 +140,7 @@ const steps = [
 								{ev.lottery.length > 0 && (
 									<div class="flex gap-4">
 										<dt class="text-base-900/60 w-14 shrink-0 text-sm leading-relaxed">抽選</dt>
-										<dd>{ev.lottery.map((l) => <span class="block">{l}</span>)}</dd>
+										<dd>{ev.lottery.map((l) => <span class="block">{chunks(l).map((c) => <span class="inline-block">{c}</span>)}</span>)}</dd>
 									</div>
 								)}
 								<div class="flex gap-4">
@@ -143,6 +150,7 @@ const steps = [
 										<a class="text-sm underline underline-offset-4" href={JANUARY.mapUrl} target="_blank" rel="noopener noreferrer">
 											{JANUARY.venueAddress}（地図）
 										</a>
+										{JANUARY.access.map((a) => <span class="mt-1 block text-sm">{chunks(a).map((c) => <span class="inline-block">{c}</span>)}</span>)}
 									</dd>
 								</div>
 							</dl>
