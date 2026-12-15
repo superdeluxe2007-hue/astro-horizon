@@ -51,6 +51,8 @@ export interface EventItem {
 	keyword?: string;
 	/** 予約フォーム（フォームで受けている会だけ）。formUntil を過ぎるとボタンを隠す */
 	formUrl?: string;
+	/** フォームのボタンの文（無ければ「フォームで予約する」）。抽選の会は「フォームで申し込む」 */
+	formLabel?: string;
 	formUntil?: string;
 	host?: string;
 	until: string;
@@ -151,8 +153,11 @@ export const EVENTS: EventItem[] = [
 			{ k: "参加費", v: ["男性 ¥6,500（税込）", "女性 ¥4,500（税込）"] },
 			{ k: "人数", v: ["各回 男女8名様ずつ", "（6名様から開催）"] },
 			{ k: "対象", v: ["30代・40代のシングルの方"] },
+			// 2026-12-15 抽選制に（コウメイさんの助言・本人決定）。締切は各回の3日前の 23:59
+			{ k: "抽選", v: ["抽選制です", "1月22日の回　1月19日（火）23:59まで", "1月23日の回　1月20日（水）23:59まで", "結果は締切の翌日にメールでお知らせします"] },
 		],
-		howto: ["ご予約は、Enleeの公式LINEから。"],
+		howto: ["お申し込みは、下のフォームから。"],
+		formLabel: "フォームで申し込む",
 		keyword: "キンパ",
 		formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfdK1PZs4SRMKX1wJKCNp-OxUT_vU0k-os05YBx3LsHFta94g/viewform",
 		host: "主催 大人を休む日",
@@ -185,8 +190,11 @@ export const EVENTS: EventItem[] = [
 			{ k: "参加費", v: ["男性 ¥6,500（税込）", "女性 ¥4,500（税込）"] },
 			{ k: "人数", v: ["16名様まで", "（6名様から開催）"] },
 			{ k: "対象", v: ["20代・30代のシングルの方"] },
+			// 2026-12-15 抽選制に（コウメイさんの助言・本人決定）
+			{ k: "抽選", v: ["抽選制です", "締切　1月27日（水）23:59まで", "結果は1月28日（木）にメールでお知らせします"] },
 		],
-		howto: ["ご予約は、Enleeの公式LINEから。"],
+		howto: ["お申し込みは、下のフォームから。"],
+		formLabel: "フォームで申し込む",
 		keyword: "ワイン",
 		formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfdK1PZs4SRMKX1wJKCNp-OxUT_vU0k-os05YBx3LsHFta94g/viewform?usp=pp_url&entry.1134427670=%E3%83%AF%E3%82%A4%E3%83%B3%E3%81%AE%E4%BC%9A%E3%80%801%E6%9C%8830%E6%97%A5%EF%BC%88%E5%9C%9F%EF%BC%8918%3A00%E3%80%9C",
 		host: "主催 大人を休む日",

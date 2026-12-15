@@ -18,7 +18,9 @@ const description = `福山の「大人を休む日」1月の会。花の会（1
 const steps = [
 	{ t: "フォームを開く", d: ["下のボタンから、", "ご予約フォームを開きます。"] },
 	{ t: "会と日にちを選ぶ", d: ["ご希望の会と日にちを選んで、", "お名前などを入力します。"] },
-	{ t: "確認のメール", d: ["送信すると、", "ご予約の確認メールが", "すぐに届きます。"] },
+	{ t: "確認のメール", d: ["送信すると、", "受付の確認メールが", "すぐに届きます。"] },
+	// 2026-12-15 キンパ・ワインは抽選制
+	{ t: "抽選の結果（キンパの会・ワインの会）", d: ["締切の翌日に、", "当選・落選をメールで", "お知らせします。"] },
 	{ t: "開催のご連絡", d: ["6名様に満たない回は、", "開催を見合わせることがあります。", "その場合は、こちらからご連絡します。"] },
 ];
 ---
@@ -122,6 +124,12 @@ const steps = [
 										<dd>{ev.who.map((w) => <span class="inline-block">{w}</span>)}</dd>
 									</div>
 								)}
+								{ev.lottery.length > 0 && (
+									<div class="flex gap-4">
+										<dt class="text-base-900/60 w-14 shrink-0 text-sm leading-relaxed">抽選</dt>
+										<dd>{ev.lottery.map((l) => <span class="block">{l}</span>)}</dd>
+									</div>
+								)}
 								<div class="flex gap-4">
 									<dt class="text-base-900/60 w-14 shrink-0 text-sm leading-relaxed">会場</dt>
 									<dd>
@@ -135,7 +143,7 @@ const steps = [
 
 							<div data-jan-open class="mt-6">
 								<Button href={ev.formUrl} target="_blank" rel="noopener noreferrer" variant="primary" class="w-full px-6 sm:w-auto">
-									フォームで予約する
+									{ev.formLabel}
 								</Button>
 								<p class="text-base-900/70 mt-3 text-sm leading-relaxed">
 									<span class="inline-block">ご質問は、</span><a class="inline-block underline underline-offset-4" href={JANUARY.lineUrl} target="_blank" rel="noopener noreferrer">Enleeの公式LINE</a><span class="inline-block">へどうぞ。</span>
@@ -172,7 +180,7 @@ const steps = [
 				</ol>
 				<div class="mt-12 flex flex-col items-center gap-3">
 					<Button href={JANUARY.formUrl} target="_blank" rel="noopener noreferrer" variant="primary" class="w-full px-10 sm:w-auto">
-						フォームで予約する
+						フォームを開く
 					</Button>
 					<p class="text-base-900/60 text-center text-sm leading-relaxed">
 						<span class="inline-block">ご質問・変更・キャンセルは、</span><span class="inline-block">Enleeの公式LINEで承ります。</span>

@@ -152,7 +152,7 @@ const description =
 							{ev.formUrl && (
 								<div class="mt-5" data-form-until={ev.formUntil}>
 									<Button href={ev.formUrl} target="_blank" rel="noopener noreferrer" variant="primary" class="w-full px-6 sm:w-auto">
-										フォームで予約する
+										{ev.formLabel ?? "フォームで予約する"}
 									</Button>
 									{ev.keyword && (
 										<p class="text-base-900/70 mt-3 text-sm leading-relaxed">

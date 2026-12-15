@@ -40,6 +40,8 @@ export const JANUARY_EVENTS = [
 		price: ["¥6,000（税込）"],
 		capacity: ["各日16名様まで", "6名様から開催します"],
 		who: [] as string[],
+		lottery: [] as string[],
+		formLabel: "フォームで予約する",
 		keyword: "花の会",
 		formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfdK1PZs4SRMKX1wJKCNp-OxUT_vU0k-os05YBx3LsHFta94g/viewform",
 		image: flowerImage,
@@ -58,6 +60,9 @@ export const JANUARY_EVENTS = [
 		price: ["男性 ¥6,500（税込）", "女性 ¥4,500（税込）"],
 		capacity: ["各回 男女8名様ずつ", "6名様から開催します"],
 		who: ["30代・40代の", "シングルの方"],
+		// 2026-12-15 抽選制に（締切は各回の3日前の 23:59・結果は翌日にメール）
+		lottery: ["抽選制です", "1月22日の回　1月19日（火）23:59まで", "1月23日の回　1月20日（水）23:59まで", "結果は締切の翌日にメールでお知らせします"],
+		formLabel: "フォームで申し込む",
 		keyword: "キンパ",
 		formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfdK1PZs4SRMKX1wJKCNp-OxUT_vU0k-os05YBx3LsHFta94g/viewform",
 		image: kimbapImage,
@@ -76,6 +81,8 @@ export const JANUARY_EVENTS = [
 		price: ["男性 ¥6,500（税込）", "女性 ¥4,500（税込）"],
 		capacity: ["16名様まで", "6名様から開催します"],
 		who: ["20代・30代の", "シングルの方"],
+		lottery: ["抽選制です", "締切　1月27日（水）23:59まで", "結果は1月28日（木）にメールでお知らせします"],
+		formLabel: "フォームで申し込む",
 		keyword: "ワイン",
 		// ワインの会が選ばれた状態で開く
 		formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfdK1PZs4SRMKX1wJKCNp-OxUT_vU0k-os05YBx3LsHFta94g/viewform?usp=pp_url&entry.1134427670=%E3%83%AF%E3%82%A4%E3%83%B3%E3%81%AE%E4%BC%9A%E3%80%801%E6%9C%8830%E6%97%A5%EF%BC%88%E5%9C%9F%EF%BC%8918%3A00%E3%80%9C",
