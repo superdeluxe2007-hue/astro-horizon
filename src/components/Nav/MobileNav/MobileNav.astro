@@ -144,6 +144,17 @@ import { Icon } from "astro-icon/components";
 			mobileNavCloseBtn.addEventListener("click", toggleMobileNav);
 			mobileNavBackdrop.addEventListener("click", toggleMobileNav);
 		}
+
+		// 2026-12-22: メニューの中のリンク（「ご予約・お問い合わせ」など）を押したら、メニューを閉じる。
+		// 同じページの #contact へ移る時にメニューが開いたままだと、移ったように見えなかった（よっしーさんの指摘）。
+		// リンク本来の移動は止めない（偽のイベントを渡すので、preventDefault はリンクに効かない）。
+		mobileNavContent?.querySelectorAll("a").forEach((link) => {
+			link.addEventListener("click", () => {
+				if (mobileNavContainer?.classList.contains("open")) {
+					toggleMobileNav(new Event("click"));
+				}
+			});
+		});
 	}
 
 	// runs on initial page load
