@@ -4,7 +4,6 @@
  * 値はすべて src/data/menu.ts から読む（ここに値段を書かない）。
  * 検索の「エンリー メニュー」「福山 ランチ」で探す方と、AI検索が値段を読めるようにするためのページ。
  */
-import XmasNotice from "@components/Christmas/XmasNotice.astro";
 import Contact from "@components/Contact/Contact.astro";
 import { MENU, yen } from "@/data/menu";
 import { breadcrumbSchema, menuSchema } from "@/lib/structured-data";
@@ -57,8 +56,6 @@ const others = [
 			}
 		</nav>
 	</section>
-
-	<XmasNotice class="pt-12" />
 
 	<div class="site-container mx-auto max-w-3xl pb-8">
 		{

@@ -1,8 +1,6 @@
 ---
 import About from "@components/About/About.astro";
 import Anniversary from "@components/Anniversary/Anniversary.astro";
-// 季節の案内（クリスマス）。受付の期限を過ぎると自動で消える
-import XmasNotice from "@components/Christmas/XmasNotice.astro";
 // 季節の案内（1月の会）。12/18〜1/30 だけ出る
 import DecemberNotice from "@components/Season/DecemberNotice.astro";
 import JanuaryNotice from "@components/Season/JanuaryNotice.astro";
@@ -23,7 +21,6 @@ import BaseLayout from "@layouts/BaseLayout.astro";
 	<Hero />
 	<!-- お知らせの枠（期限が来たものから自動で消える）。続けて並ぶので枠どうしの間は詰め、上の余白は外側でとる（2026-12-13） -->
 	<div class="pt-6 md:pt-12">
-		<XmasNotice class="pt-4 md:pt-4" />
 		<DecemberNotice class="pt-4 md:pt-4" />
 		<JanuaryNotice class="pt-4 md:pt-4" />
 	</div>
