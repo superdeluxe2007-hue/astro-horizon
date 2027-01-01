@@ -1,4 +1,6 @@
 @import url("./fonts.css");
+/* 使っている文字だけの小さな日本語書体。fonts.css のあとに読む（同じ文字はあとの方が使われる） */
+@import url("./fonts-ja-subset.css");
 
 @import "tailwindcss";
 

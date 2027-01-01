@@ -112,6 +112,8 @@
 	src:
 		url(@fontsource/noto-serif-jp/files/noto-serif-jp-japanese-400-normal.woff2) format("woff2"),
 		url(@fontsource/noto-serif-jp/files/noto-serif-jp-japanese-400-normal.woff) format("woff");
+	/* 小さな書体（fonts-ja-subset.css）に無い漢字・かなが出た時だけ読む（「｜」U+FF5C は Shippori に元から無いので外す） */
+	unicode-range: U+3000-30FF, U+31F0-31FF, U+3400-9FFF, U+F900-FAFF, U+FF01-FF5B, U+FF5D-FFEF;
 }
 @font-face {
 	font-family: "Noto Serif JP";
@@ -121,6 +123,8 @@
 	src:
 		url(@fontsource/noto-serif-jp/files/noto-serif-jp-japanese-500-normal.woff2) format("woff2"),
 		url(@fontsource/noto-serif-jp/files/noto-serif-jp-japanese-500-normal.woff) format("woff");
+	/* 小さな書体（fonts-ja-subset.css）に無い漢字・かなが出た時だけ読む（「｜」U+FF5C は Shippori に元から無いので外す） */
+	unicode-range: U+3000-30FF, U+31F0-31FF, U+3400-9FFF, U+F900-FAFF, U+FF01-FF5B, U+FF5D-FFEF;
 }
 @font-face {
 	font-family: "Noto Serif JP";
@@ -130,6 +134,8 @@
 	src:
 		url(@fontsource/noto-serif-jp/files/noto-serif-jp-japanese-600-normal.woff2) format("woff2"),
 		url(@fontsource/noto-serif-jp/files/noto-serif-jp-japanese-600-normal.woff) format("woff");
+	/* 小さな書体（fonts-ja-subset.css）に無い漢字・かなが出た時だけ読む（「｜」U+FF5C は Shippori に元から無いので外す） */
+	unicode-range: U+3000-30FF, U+31F0-31FF, U+3400-9FFF, U+F900-FAFF, U+FF01-FF5B, U+FF5D-FFEF;
 }
 @font-face {
 	font-family: "Noto Serif JP";
@@ -139,6 +145,8 @@
 	src:
 		url(@fontsource/noto-serif-jp/files/noto-serif-jp-japanese-700-normal.woff2) format("woff2"),
 		url(@fontsource/noto-serif-jp/files/noto-serif-jp-japanese-700-normal.woff) format("woff");
+	/* 小さな書体（fonts-ja-subset.css）に無い漢字・かなが出た時だけ読む（「｜」U+FF5C は Shippori に元から無いので外す） */
+	unicode-range: U+3000-30FF, U+31F0-31FF, U+3400-9FFF, U+F900-FAFF, U+FF01-FF5B, U+FF5D-FFEF;
 }
 
 /* used as a fallback for Japanese glyphs on heading fonts (Playfair Display / Cinzel Decorative) */
@@ -151,6 +159,8 @@
 		url(@fontsource/shippori-mincho/files/shippori-mincho-japanese-500-normal.woff2)
 			format("woff2"),
 		url(@fontsource/shippori-mincho/files/shippori-mincho-japanese-500-normal.woff) format("woff");
+	/* 小さな書体（fonts-ja-subset.css）に無い漢字・かなが出た時だけ読む（「｜」U+FF5C は Shippori に元から無いので外す） */
+	unicode-range: U+3000-30FF, U+31F0-31FF, U+3400-9FFF, U+F900-FAFF, U+FF01-FF5B, U+FF5D-FFEF;
 }
 @font-face {
 	font-family: "Shippori Mincho";
@@ -161,6 +171,8 @@
 		url(@fontsource/shippori-mincho/files/shippori-mincho-japanese-600-normal.woff2)
 			format("woff2"),
 		url(@fontsource/shippori-mincho/files/shippori-mincho-japanese-600-normal.woff) format("woff");
+	/* 小さな書体（fonts-ja-subset.css）に無い漢字・かなが出た時だけ読む（「｜」U+FF5C は Shippori に元から無いので外す） */
+	unicode-range: U+3000-30FF, U+31F0-31FF, U+3400-9FFF, U+F900-FAFF, U+FF01-FF5B, U+FF5D-FFEF;
 }
 @font-face {
 	font-family: "Shippori Mincho";
@@ -171,6 +183,8 @@
 		url(@fontsource/shippori-mincho/files/shippori-mincho-japanese-700-normal.woff2)
 			format("woff2"),
 		url(@fontsource/shippori-mincho/files/shippori-mincho-japanese-700-normal.woff) format("woff");
+	/* 小さな書体（fonts-ja-subset.css）に無い漢字・かなが出た時だけ読む（「｜」U+FF5C は Shippori に元から無いので外す） */
+	unicode-range: U+3000-30FF, U+31F0-31FF, U+3400-9FFF, U+F900-FAFF, U+FF01-FF5B, U+FF5D-FFEF;
 }
 
 /* used as a fallback for Japanese glyphs on the body font (Work Sans) and nav/label font (Raleway) */
@@ -184,6 +198,8 @@
 			format("woff2"),
 		url(@fontsource/zen-kaku-gothic-new/files/zen-kaku-gothic-new-japanese-300-normal.woff)
 			format("woff");
+	/* 小さな書体（fonts-ja-subset.css）に無い漢字・かなが出た時だけ読む（「｜」U+FF5C は Shippori に元から無いので外す） */
+	unicode-range: U+3000-30FF, U+31F0-31FF, U+3400-9FFF, U+F900-FAFF, U+FF01-FF5B, U+FF5D-FFEF;
 }
 @font-face {
 	font-family: "Zen Kaku Gothic New";
@@ -195,6 +211,8 @@
 			format("woff2"),
 		url(@fontsource/zen-kaku-gothic-new/files/zen-kaku-gothic-new-japanese-400-normal.woff)
 			format("woff");
+	/* 小さな書体（fonts-ja-subset.css）に無い漢字・かなが出た時だけ読む（「｜」U+FF5C は Shippori に元から無いので外す） */
+	unicode-range: U+3000-30FF, U+31F0-31FF, U+3400-9FFF, U+F900-FAFF, U+FF01-FF5B, U+FF5D-FFEF;
 }
 @font-face {
 	font-family: "Zen Kaku Gothic New";
@@ -206,6 +224,8 @@
 			format("woff2"),
 		url(@fontsource/zen-kaku-gothic-new/files/zen-kaku-gothic-new-japanese-500-normal.woff)
 			format("woff");
+	/* 小さな書体（fonts-ja-subset.css）に無い漢字・かなが出た時だけ読む（「｜」U+FF5C は Shippori に元から無いので外す） */
+	unicode-range: U+3000-30FF, U+31F0-31FF, U+3400-9FFF, U+F900-FAFF, U+FF01-FF5B, U+FF5D-FFEF;
 }
 @font-face {
 	font-family: "Zen Kaku Gothic New";
@@ -217,4 +237,6 @@
 			format("woff2"),
 		url(@fontsource/zen-kaku-gothic-new/files/zen-kaku-gothic-new-japanese-700-normal.woff)
 			format("woff");
+	/* 小さな書体（fonts-ja-subset.css）に無い漢字・かなが出た時だけ読む（「｜」U+FF5C は Shippori に元から無いので外す） */
+	unicode-range: U+3000-30FF, U+31F0-31FF, U+3400-9FFF, U+F900-FAFF, U+FF01-FF5B, U+FF5D-FFEF;
 }
